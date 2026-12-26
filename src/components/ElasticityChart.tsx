@@ -206,6 +206,7 @@ export function ElasticityChart({
               stroke="#D94826"
               strokeWidth={1}
               maxBarSize={24}
+              isAnimationActive={false}
             />
             <Area
               type="stepAfter"
@@ -214,6 +215,7 @@ export function ElasticityChart({
               fill="rgba(14, 77, 58, 0.14)"
               stroke="#0E4D3A"
               strokeWidth={2}
+              isAnimationActive={false}
             />
             <Line
               type="stepAfter"
@@ -223,6 +225,7 @@ export function ElasticityChart({
               strokeWidth={2}
               dot={false}
               strokeDasharray="3 2"
+              isAnimationActive={false}
             />
           </ComposedChart>
         </ResponsiveContainer>

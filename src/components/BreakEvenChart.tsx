@@ -169,6 +169,7 @@ export function BreakEvenChart({ breakEven }: BreakEvenChartProps) {
               stroke="#63696F"
               strokeWidth={2.5}
               dot={false}
+              isAnimationActive={false}
             />
             <Line
               type="monotone"
@@ -177,6 +178,7 @@ export function BreakEvenChart({ breakEven }: BreakEvenChartProps) {
               stroke="#1E4E79"
               strokeWidth={2}
               dot={false}
+              isAnimationActive={false}
             />
             <Line
               type="monotone"
@@ -185,6 +187,7 @@ export function BreakEvenChart({ breakEven }: BreakEvenChartProps) {
               stroke="#0E4D3A"
               strokeWidth={2.2}
               dot={false}
+              isAnimationActive={false}
             />
             <Line
               type="monotone"
@@ -194,6 +197,7 @@ export function BreakEvenChart({ breakEven }: BreakEvenChartProps) {
               strokeWidth={1.8}
               strokeDasharray="5 3"
               dot={false}
+              isAnimationActive={false}
             />
           </LineChart>
         </ResponsiveContainer>

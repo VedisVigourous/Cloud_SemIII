@@ -114,7 +114,7 @@ export function WorkbenchClient({ initialWorkload }: WorkbenchClientProps) {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT 5-Col Input Ledger */}
-          <aside className="lg:col-span-5 bg-sheet border border-rule border-t-[3px] border-t-ink rounded-[2px] p-5 space-y-5 lg:sticky lg:top-[72px]">
+          <aside className="lg:col-span-5 min-w-0 bg-sheet border border-rule border-t-[3px] border-t-ink rounded-[2px] p-4 sm:p-5 space-y-5 lg:sticky lg:top-[72px]">
             <div className="flex items-center justify-between border-b border-rule pb-3">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-ink" />

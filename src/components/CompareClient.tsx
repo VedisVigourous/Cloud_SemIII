@@ -182,8 +182,8 @@ export function CompareClient({
                     />
                     <Tooltip formatter={(value) => formatInr(Number(value))} />
                     <Legend wrapperStyle={{ fontSize: "11px", fontFamily: "var(--font-ibm-plex-mono)" }} />
-                    <Bar dataKey="A" name={scenarioA.name} fill="#0E4D3A" radius={[2, 2, 0, 0]} />
-                    <Bar dataKey="B" name={scenarioB.name} fill="#1E4E79" radius={[2, 2, 0, 0]} />
+                    <Bar dataKey="A" name={scenarioA.name} fill="#0E4D3A" radius={[2, 2, 0, 0]} isAnimationActive={false} />
+                    <Bar dataKey="B" name={scenarioB.name} fill="#1E4E79" radius={[2, 2, 0, 0]} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

@@ -39,8 +39,8 @@ export function CostComparisonChart({ options }: CostComparisonChartProps) {
             Stacked breakdown of compute, storage (₹2/GB-mo), and data egress (₹5/GB) across ABES Cloud models.
           </p>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-          * Mixed = Optimal Reserved + On-Demand Burst
+        <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted shrink-0 whitespace-nowrap">
+          * Optimal Res. + Burst
         </span>
       </div>
 
@@ -106,8 +106,8 @@ export function CostComparisonChart({ options }: CostComparisonChartProps) {
                 paddingTop: "8px",
               }}
             />
-            <Bar dataKey="compute" name="Compute" stackId="a" fill="#0E4D3A" maxBarSize={54} />
-            <Bar dataKey="storage" name="Storage" stackId="a" fill="#B87D1E" maxBarSize={54} />
+            <Bar dataKey="compute" name="Compute" stackId="a" fill="#0E4D3A" maxBarSize={54} isAnimationActive={false} />
+            <Bar dataKey="storage" name="Storage" stackId="a" fill="#B87D1E" maxBarSize={54} isAnimationActive={false} />
             <Bar
               dataKey="transfer"
               name="Transfer Out"
@@ -115,6 +115,7 @@ export function CostComparisonChart({ options }: CostComparisonChartProps) {
               fill="#3B7A8C"
               radius={[2, 2, 0, 0]}
               maxBarSize={54}
+              isAnimationActive={false}
             />
           </BarChart>
         </ResponsiveContainer>

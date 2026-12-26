@@ -143,7 +143,7 @@ export function TrafficCurvePainter({
       </div>
 
       {/* Live readout strip */}
-      <div className="flex items-center justify-between text-[11px] font-mono bg-ledger/70 border border-rule px-2.5 py-1.5 rounded-[2px]">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] font-mono bg-ledger/70 border border-rule px-2.5 py-1.5 rounded-[2px]">
         <span className="text-ink-soft">
           Hour{" "}
           <strong className="text-ink">

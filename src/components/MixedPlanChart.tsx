@@ -147,6 +147,7 @@ export function MixedPlanChart({ mixedPlan }: MixedPlanChartProps) {
               fill="rgba(59, 122, 140, 0.25)"
               stroke="#3B7A8C"
               strokeWidth={1.6}
+              isAnimationActive={false}
             />
             <Area
               type="monotone"
@@ -156,6 +157,7 @@ export function MixedPlanChart({ mixedPlan }: MixedPlanChartProps) {
               fill="rgba(184, 125, 30, 0.25)"
               stroke="#B87D1E"
               strokeWidth={1.6}
+              isAnimationActive={false}
             />
             <ReferenceLine
               x={mixedPlan.reservedInstances}
