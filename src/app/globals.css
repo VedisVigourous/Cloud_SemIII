@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Swiss Financial Ledger palette */
+  --color-paper: #f6f4ef;
+  --color-sheet: #ffffff;
+  --color-ledger: #efece5;
+  --color-rule: #e2ddd3;
+  --color-rule-strong: #c9c2b5;
+
+  --color-ink: #14171a;
+  --color-ink-soft: #4e555d;
+  --color-ink-muted: #767d85;
+
+  --color-pine: #0e4d3a;
+  --color-pine-dark: #093729;
+  --color-pine-wash: #e6f0ec;
+
+  --color-vermilion: #d94826;
+  --color-vermilion-wash: #fcebe6;
+
+  --color-ochre: #b87d1e;
+  --color-ochre-wash: #f8f0df;
+
+  --color-navy: #1e4e79;
+  --color-teal: #3b7a8c;
+  --color-plum: #6c5b7b;
+  --color-iron: #63696f;
+
+  /* Typography */
+  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background-color: #f6f4ef;
+  color: #14171a;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f6f4ef;
+  color: #14171a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial drafting grid for masthead strips only */
+.ledger-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(20, 23, 26, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 23, 26, 0.032) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Crisp custom range slider matching Swiss ledger styling */
+input[type="range"].ledger-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #c9c2b5;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].ledger-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #0e4d3a;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #0e4d3a;
+  cursor: grab;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].ledger-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].ledger-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #0e4d3a;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #0e4d3a;
+  cursor: grab;
+}
+
+/* Ensure crisp print layout as secondary print option */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
