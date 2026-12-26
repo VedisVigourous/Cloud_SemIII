@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CloudWise Architecture Diagram</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: 1280px 800px; margin: 0; }
+    body {
+      width: 1280px;
+      height: 800px;
+      background: #F6F4EF;
+      color: #14171A;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding: 36px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image:
+        linear-gradient(to right, rgba(20,23,26,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20,23,26,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #14171A;
+      padding-bottom: 14px;
+    }
+    .eyebrow {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0E4D3A;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      text-align: right;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #4E555D;
+      line-height: 1.5;
+    }
+    .canvas {
+      display: grid;
+      grid-template-columns: 185px 54px 256px 54px 290px 58px 255px;
+      align-items: stretch;
+      margin: 20px 0;
+      flex: 1;
+    }
+    .node {
+      background: #FFFFFF;
+      border: 1px solid #C9C2B5;
+      border-top: 3px solid #14171A;
+      border-radius: 3px;
+      padding: 16px 15px 18px;
+      min-height: 395px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .node.pine { border-top-color: #0E4D3A; }
+    .node.navy { border-top-color: #1E4E79; }
+    .node.teal { border-top-color: #3B7A8C; }
+    .node.ochre { border-top-color: #B87D1E; }
+    .badge {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 2px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .badge.pine { background: #E6F0EC; color: #0E4D3A; }
+    .badge.navy { background: #E8F0F7; color: #1E4E79; }
+    .badge.teal { background: #E6F1F4; color: #3B7A8C; }
+    .badge.ink { background: #EFECE5; color: #14171A; }
+    .node h2 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      margin-bottom: 6px;
+      color: #14171A;
+    }
+    .sub {
+      font-size: 12px;
+      color: #4E555D;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .box {
+      background: #F6F4EF;
+      border: 1px solid #E2DDD3;
+      padding: 8px 10px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+    .box strong {
+      display: block;
+      font-family: Consolas, monospace;
+      font-size: 10.5px;
+      color: #14171A;
+      margin-bottom: 2px;
+    }
+    .tier {
+      border-top: 1px dashed #C9C2B5;
+      padding-top: 10px;
+      margin-top: 10px;
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      color: #0E4D3A;
+      line-height: 1.5;
+    }
+    .arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Consolas, monospace;
+      font-size: 9.5px;
+      color: #4E555D;
+      text-align: center;
+      gap: 4px;
+    }
+    .arrow svg { width: 34px; height: 20px; }
+    .bottom-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 14px;
+      border-top: 1px solid #C9C2B5;
+      padding-top: 14px;
+    }
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid #E2DDD3;
+      padding: 12px 14px;
+      border-radius: 2px;
+    }
+    .info-card h3 {
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #0E4D3A;
+      margin-bottom: 5px;
+    }
+    .info-card p {
+      font-size: 11.5px;
+      color: #4E555D;
+      line-height: 1.45;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-family: Consolas, monospace;
+      font-size: 10.5px;
+      color: #767D85;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="eyebrow">Cloud Hackathon 2026 (25VA302) · Problem 2 · Technical Architecture</div>
+      <h1>CloudWise — Stateless Serverless Cloud Advisor</h1>
+    </div>
+    <div class="meta">
+      <strong>Vadanta Kumar Chauhaan</strong><br />
+      Roll No: 2500320101271 · CSE 3<br />
+      ABES Engineering College, Ghaziabad
+    </div>
+  </div>
+
+  <div class="canvas">
+    <!-- Client -->
+    <div class="node">
+      <div>
+        <span class="badge ink">Client Layer</span>
+        <h2>Browser / CLI</h2>
+        <p class="sub">Students, startup founders, and faculty evaluators accessing via HTTPS.</p>
+        <div class="box"><strong>Interactive UI</strong>24h curve painter, Recharts visuals, client-side PDF export (jsPDF).</div>
+        <div class="box"><strong>API Evaluators</strong><code>GET /health</code><br/><code>POST /api/estimate</code></div>
+      </div>
+      <div class="tier">Zero local storage dependency<br/>TLS 1.3 via Vercel Edge</div>
+    </div>
+
+    <!-- Arrow 1 -->
+    <div class="arrow">
+      <span>HTTPS</span>
+      <svg viewBox="0 0 34 20"><line x1="2" y1="10" x2="28" y2="10" stroke="#0E4D3A" stroke-width="2"/><polygon points="26,5 33,10 26,15" fill="#0E4D3A"/></svg>
+      <span>JSON / HTML</span>
+    </div>
+
+    <!-- Frontend -->
+    <div class="node pine">
+      <div>
+        <span class="badge pine">PaaS · CDN / Edge</span>
+        <h2>Next.js Frontend</h2>
+        <p class="sub">App Router UI hosted on <strong>Vercel Hobby</strong> global edge network.</p>
+        <div class="box"><strong>/ (Workbench)</strong>Templates, live curve painter, tabs &amp; PDF export.</div>
+        <div class="box"><strong>/scenarios &amp; /scenario/[id]</strong>Dynamic SSR shareable snapshots.</div>
+        <div class="box"><strong>/compare · /how-we-decide · /api-docs</strong>Diff ledger, rules &amp; live runner.</div>
+      </div>
+      <div class="tier">Vercel Hobby Free · 100 GB BW<br/>No credit card · Auto-pauses at cap</div>
+    </div>
+
+    <!-- Arrow 2 -->
+    <div class="arrow">
+      <span>Same</span>
+      <svg viewBox="0 0 34 20"><line x1="2" y1="10" x2="28" y2="10" stroke="#1E4E79" stroke-width="2"/><polygon points="26,5 33,10 26,15" fill="#1E4E79"/></svg>
+      <span>Origin</span>
+    </div>
+
+    <!-- Backend -->
+    <div class="node navy">
+      <div>
+        <span class="badge navy">PaaS / FaaS · Stateless</span>
+        <h2>Serverless API Layer</h2>
+        <p class="sub">Next.js Route Handlers executing as ephemeral stateless functions on Vercel.</p>
+        <div class="box"><strong>GET /health</strong>Returns <code>roll_no</code>, <code>problem: 2</code>, and git <code>commit</code> SHA.</div>
+        <div class="box"><strong>POST /api/estimate</strong>Zod validation → pure TS engine (<code>calculator.ts</code> + <code>recommend.ts</code>).</div>
+        <div class="box"><strong>/api/scenarios/*</strong>Authoritative CRUD &amp; side-by-side compare API.</div>
+      </div>
+      <div class="tier">Single config: src/config/cloudwise.ts<br/>Zero CORS · Zero in-memory state</div>
+    </div>
+
+    <!-- Arrow 3 -->
+    <div class="arrow">
+      <span>HTTPS</span>
+      <svg viewBox="0 0 34 20"><line x1="2" y1="10" x2="28" y2="10" stroke="#3B7A8C" stroke-width="2"/><polygon points="26,5 33,10 26,15" fill="#3B7A8C"/></svg>
+      <span>SQL/HTTP</span>
+    </div>
+
+    <!-- Database -->
+    <div class="node teal">
+      <div>
+        <span class="badge teal">DBaaS (PaaS)</span>
+        <h2>Neon Postgres</h2>
+        <p class="sub">Managed serverless PostgreSQL connected via <code>@neondatabase/serverless</code> HTTP driver.</p>
+        <div class="box"><strong>Table: scenarios</strong>Stores <code>id</code>, metadata, <code>inputs_json</code> (JSONB), <code>result_json</code> (JSONB), summary columns &amp; timestamp.</div>
+        <div class="box"><strong>Persistence Guarantee</strong>Survives redeploys, restarts &amp; cold starts with zero disk state.</div>
+      </div>
+      <div class="tier">Neon Free · 1 GB · 100 CU-hrs/mo<br/>Scale-to-zero after 5m · No expiry</div>
+    </div>
+  </div>
+
+  <div class="bottom-strip">
+    <div class="info-card">
+      <h3>Source Control &amp; CI/CD (SaaS — GitHub)</h3>
+      <p>Public repo <strong>github.com/VedisVigourous/Cloud_SemIII</strong> triggers automatic Vercel builds on push and injects <code>VERCEL_GIT_COMMIT_SHA</code> into <code>GET /health</code>. Zero secrets in Git; only <code>DATABASE_URL</code> names appear in <code>.env.example</code>.</p>
+    </div>
+    <div class="info-card">
+      <h3>Zero-Cost Policy Verification</h3>
+      <p>Vercel Hobby (₹0) + Neon Free (₹0) + GitHub Free (₹0). No credit/debit card entered on any platform. All ABES Cloud prices inside the app are simulated educational figures.</p>
+    </div>
+    <div class="info-card">
+      <h3>Elasticity &amp; 800-User Scale</h3>
+      <p>Stateless functions auto-scale horizontally per request. Database cold-wake &amp; burst concurrency are absorbed by Neon HTTP serverless queries without exhausting persistent TCP pools.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>CloudWise v1.0 · Single-source parameters: target 70%, min 1 instance, 1h scale-up delay, 720h billing month</span>
+    <span>Deployment Model: Public Cloud · Object Storage: Not required (JSON + client-side PDF)</span>
+  </div>
+</body>
+</html>
