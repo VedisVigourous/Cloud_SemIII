@@ -212,8 +212,8 @@ export function CompareClient({
                     />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: "11px", fontFamily: "var(--font-ibm-plex-mono)" }} />
-                    <Line type="monotone" dataKey="A" name={scenarioA.name} stroke="#0E4D3A" strokeWidth={2.2} dot={false} />
-                    <Line type="monotone" dataKey="B" name={scenarioB.name} stroke="#1E4E79" strokeWidth={2.2} dot={false} />
+                    <Line type="monotone" dataKey="A" name={scenarioA.name} stroke="#0E4D3A" strokeWidth={2.2} dot={false} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="B" name={scenarioB.name} stroke="#1E4E79" strokeWidth={2.2} dot={false} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
