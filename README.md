@@ -141,11 +141,11 @@ curl -X POST https://your-app.vercel.app/api/estimate \
 
 ## 7. Important Links
 
-- **Live Demo (Frontend):** *Pending Vercel deploy link*
-- **Backend `/health` Endpoint:** *Pending Vercel deploy link*`/health`
+- **Live Demo (Frontend):** https://cloudsemiii.vercel.app
+- **Backend `/health` Endpoint:** https://cloudsemiii.vercel.app/health
 - **Public GitHub Repository:** https://github.com/VedisVigourous/Cloud_SemIII
 - **Architecture Diagram:** [`docs/architecture.png`](docs/architecture.png) · [`docs/architecture.pdf`](docs/architecture.pdf)
-- **Demo Video (2–3 min):** *Add unlisted YouTube / Google Drive link here*
+- **Demo Video (2–3 min):** *Upload unlisted YouTube / Google Drive link and paste into submission form*
 
 ---
 
